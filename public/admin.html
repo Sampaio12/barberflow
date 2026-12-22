@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — BarberFlow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="mark">✂️</div>
+  <h1>Painel <span>BarberFlow</span></h1>
+  <p id="shopSub">Gestão da barbearia</p>
+</header>
+
+<div class="wrap">
+  <section id="loginSection" class="panel" style="max-width:420px;margin:24px auto">
+    <h2 style="margin-top:0">Entrar</h2>
+    <label for="passwordInput">Senha do admin</label>
+    <input type="password" id="passwordInput" autocomplete="current-password">
+    <div class="msg" id="loginMsg"></div>
+    <button class="btn" id="loginBtn">Entrar no painel</button>
+  </section>
+
+  <div id="appSection" class="hidden">
+    <div class="tabs" id="tabs">
+      <button data-tab="agenda" class="active">Agenda</button>
+      <button data-tab="servicos">Serviços</button>
+      <button data-tab="barbeiros">Barbeiros</button>
+      <button data-tab="clientes">Clientes</button>
+      <button data-tab="planos">Planos & Assinaturas</button>
+      <button data-tab="espera">Lista de espera</button>
+      <button data-tab="relatorios">Relatórios</button>
+      <button data-tab="config">Configurações</button>
+      <button id="logoutBtn" style="margin-left:auto">Sair</button>
+    </div>
+    <div class="msg" id="appMsg"></div>
+
+    <section id="tab-agenda" class="tabpage">
+      <div class="row" style="align-items:end">
+        <div><label>Dia</label><input type="date" id="agendaDate"></div>
+        <div style="flex:0"><button class="btn small" id="agendaReload">Atualizar</button></div>
+      </div>
+      <div class="panel"><div id="agendaList"></div></div>
+    </section>
+
+    <section id="tab-servicos" class="tabpage hidden">
+      <div class="panel"><div id="servicesList"></div></div>
+      <div class="panel">
+        <h2 style="margin-top:0" id="serviceFormTitle">Novo serviço</h2>
+        <input type="hidden" id="svcId">
+        <div class="row">
+          <div><label>Nome</label><input id="svcName"></div>
+          <div><label>Duração (min)</label><input id="svcDuration" type="number" min="5" step="5"></div>
+          <div><label>Preço (R$)</label><input id="svcPrice" type="number" min="0" step="0.01"></div>
+          <div><label>Sinal (%)</label><input id="svcDeposit" type="number" min="0" max="100"></div>
+        </div>
+        <button class="btn" id="svcSave">Salvar serviço</button>
+      </div>
+    </section>
+
+    <section id="tab-barbeiros" class="tabpage hidden">
+      <div class="panel"><div id="barbersList"></div></div>
+      <div class="panel">
+        <h2 style="margin-top:0">Novo barbeiro</h2>
+        <div class="row">
+          <div><label>Nome</label><input id="barName"></div>
+          <div><label>Comissão (%)</label><input id="barCommission" type="number" min="0" max="100" value="50"></div>
+        </div>
+        <button class="btn" id="barSave">Adicionar barbeiro</button>
+      </div>
+      <div class="panel">
+        <h2 style="margin-top:0">Horários de trabalho</h2>
+        <label>Barbeiro</label><select id="hoursBarber"></select>
+        <div id="hoursEditor"></div>
+        <button class="btn" id="hoursSave">Salvar horários</button>
+      </div>
+      <div class="panel">
+        <h2 style="margin-top:0">Folgas e bloqueios</h2>
+        <div class="row">
+          <div><label>Barbeiro</label><select id="blockBarber"></select></div>
+          <div><label>Data</label><input type="date" id="blockDate"></div>
+          <div><label>Motivo</label><input id="blockReason" placeholder="Ex.: médico, folga"></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="blockFullDay" style="width:auto" checked> Dia inteiro</label>
+        <div class="row" id="blockTimes">
+          <div><label>Das</label><input type="time" id="blockStart" value="09:00"></div>
+          <div><label>Até</label><input type="time" id="blockEnd" value="12:00"></div>
+        </div>
+        <button class="btn" id="blockSave">Adicionar bloqueio</button>
+        <div id="blocksList" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <section id="tab-clientes" class="tabpage hidden">
+      <div class="panel"><div id="clientsList"></div></div>
+      <div class="panel hidden" id="clientHistoryPanel">
+        <h2 style="margin-top:0" id="clientHistoryTitle">Histórico</h2>
+        <div id="clientHistory"></div>
+      </div>
+    </section>
+
+    <section id="tab-planos" class="tabpage hidden">
+      <div class="panel"><div id="plansList"></div></div>
+      <div class="panel">
+        <h2 style="margin-top:0">Novo plano</h2>
+        <div class="row">
+          <div><label>Nome</label><input id="planName" placeholder="Ex.: Clube Mensal"></div>
+          <div><label>Preço mensal (R$)</label><input id="planPrice" type="number" min="0" step="0.01"></div>
+          <div><label>Cortes/mês</label><input id="planCuts" type="number" min="1"></div>
+        </div>
+        <button class="btn" id="planSave">Salvar plano</button>
+      </div>
+      <div class="panel">
+        <h2 style="margin-top:0">Assinar cliente</h2>
+        <div class="row">
+          <div><label>Nome do cliente</label><input id="subName"></div>
+          <div><label>WhatsApp</label><input id="subPhone" placeholder="61 99999-9999"></div>
+          <div><label>Plano</label><select id="subPlan"></select></div>
+          <div><label>Mês</label><input type="month" id="subMonth"></div>
+        </div>
+        <button class="btn" id="subSave">Criar assinatura</button>
+        <div id="subsList" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <section id="tab-espera" class="tabpage hidden">
+      <div class="panel"><div id="waitlistList"></div></div>
+    </section>
+
+    <section id="tab-relatorios" class="tabpage hidden">
+      <div class="row" style="align-items:end">
+        <div><label>Data de referência</label><input type="date" id="reportDate"></div>
+        <div style="flex:0"><button class="btn small" id="reportReload">Atualizar</button></div>
+      </div>
+      <div class="stats" id="reportStats" style="margin-top:14px"></div>
+      <div class="panel"><h2 style="margin-top:0">Por barbeiro (mês)</h2><div id="reportBarbers"></div></div>
+    </section>
+
+    <section id="tab-config" class="tabpage hidden">
+      <div class="panel">
+        <h2 style="margin-top:0">Dados da loja</h2>
+        <label>Nome da barbearia</label><input id="cfgShopName">
+        <label>Cidade (para o Pix)</label><input id="cfgShopCity" placeholder="Ex.: BRASILIA">
+        <label>Chave Pix (para receber sinais)</label><input id="cfgPixKey" placeholder="Ex.: financeiro@minhaloja.com.br">
+        <button class="btn" id="cfgSave">Salvar configurações</button>
+      </div>
+      <div class="panel">
+        <h2 style="margin-top:0">Trocar senha</h2>
+        <label>Senha atual</label><input type="password" id="pwdCurrent">
+        <label>Nova senha</label><input type="password" id="pwdNew">
+        <button class="btn secondary" id="pwdSave">Trocar senha</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>Painel interno da barbearia.</footer>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

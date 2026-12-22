@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agende seu horário — BarberFlow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="mark">✂️</div>
+  <h1 id="shopName">Barber<span>Flow</span></h1>
+  <p>Agende seu horário em menos de 1 minuto. Sem baixar aplicativo.</p>
+</header>
+
+<div class="wrap">
+  <section id="bookingSection">
+    <h2><span class="step">1</span>Escolha o serviço</h2>
+    <div class="grid" id="servicesGrid"></div>
+
+    <h2><span class="step">2</span>Escolha o barbeiro</h2>
+    <div class="grid" id="barbersGrid"></div>
+
+    <h2><span class="step">3</span>Escolha o dia e o horário</h2>
+    <label for="dateInput">Dia</label>
+    <input type="date" id="dateInput">
+    <div class="slots" id="slotsBox" style="margin-top:12px"></div>
+    <p id="noSlots" class="hidden" style="color:var(--muted);margin-top:10px">
+      Nenhum horário livre neste dia. Quer entrar na <strong>lista de espera</strong>? Preencha seus dados abaixo e toque em "Entrar na lista de espera".
+    </p>
+
+    <h2><span class="step">4</span>Seus dados</h2>
+    <label for="nameInput">Seu nome</label>
+    <input type="text" id="nameInput" placeholder="Ex.: Carlos Silva" autocomplete="name">
+    <label for="phoneInput">WhatsApp (com DDD)</label>
+    <input type="tel" id="phoneInput" placeholder="Ex.: 61 99999-9999" autocomplete="tel">
+    <label style="display:flex;gap:8px;align-items:center;color:var(--text);font-size:14px">
+      <input type="checkbox" id="freeCutInput" style="width:auto"> Usar meu corte grátis da fidelidade (10 pontos)
+    </label>
+
+    <div class="msg" id="bookMsg"></div>
+    <button class="btn" id="bookBtn">Confirmar agendamento</button>
+    <button class="btn secondary hidden" id="waitlistBtn">Entrar na lista de espera</button>
+
+    <div id="successBox"></div>
+  </section>
+
+  <section>
+    <h2>Já tem um código?</h2>
+    <p style="color:var(--muted);font-size:14px">Consulte, remarque ou cancele seu horário com o código de confirmação.</p>
+    <div class="row">
+      <div>
+        <label for="lookupCode">Código (ex.: BF-XXXX)</label>
+        <input type="text" id="lookupCode" placeholder="BF-XXXX">
+      </div>
+      <div>
+        <label for="lookupPhone">Seu WhatsApp</label>
+        <input type="tel" id="lookupPhone" placeholder="61 99999-9999">
+      </div>
+    </div>
+    <div class="msg" id="lookupMsg"></div>
+    <button class="btn secondary" id="lookupBtn">Consultar meu horário</button>
+    <div id="lookupResult"></div>
+  </section>
+
+  <section>
+    <h2>Clube de assinatura</h2>
+    <div class="grid" id="plansGrid"></div>
+    <p style="color:var(--muted);font-size:14px;margin-top:8px">Assinantes agendam usando os créditos do plano. Fale com a barbearia para assinar.</p>
+    <h2 style="margin-top:22px">Fidelidade</h2>
+    <p style="color:var(--muted);font-size:14px">A cada atendimento concluído você ganha 1 ponto. Com 10 pontos, o próximo corte é <strong style="color:var(--gold2)">grátis</strong>. Consulte seu saldo pelo WhatsApp: preencha o telefone acima e toque em consultar com qualquer código — ou pergunte na barbearia.</p>
+  </section>
+
+  <footer>Feito para você não perder tempo na fila. ✂️</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
