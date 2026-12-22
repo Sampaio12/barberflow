@@ -4,6 +4,16 @@ Sistema de agendamento online feito para a realidade da barbearia brasileira: o 
 
 Sem mensalidade de plataforma, sem aplicativo para baixar, sem dependência de serviço pago: roda num único processo Node com banco SQLite embutido.
 
+## Telas
+
+**Página de agendamento do cliente**
+
+![Página do cliente](print-cliente.png)
+
+**Painel do dono**
+
+![Painel admin](print-admin.png)
+
 ## Como rodar
 
 Pré-requisito: **Node.js 22 ou mais novo** (usa o SQLite embutido do Node).
